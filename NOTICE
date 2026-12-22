@@ -1,0 +1,6 @@
+Cuenca local example
+Copyright 2026 The Mathlib Initiative
+
+This example adapts the Cuenca local test harness at revision
+455e31e745d490cb98aadc80cd7c6401dc6d9f87. The software that it downloads
+retains its respective licenses.

@@ -1,0 +1,9 @@
+ARG GO_VERSION=1.27.3
+FROM golang:${GO_VERSION}-trixie
+RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+    docker.io docker-cli python3-venv zstd iptables \
+    && mkdir -p /etc/docker \
+    && echo '{"features":{"containerd-snapshotter":false}}' >/etc/docker/daemon.json \
+    && rm -rf /var/lib/apt/lists/*
+ENV GOTOOLCHAIN=local AWS_CA_BUNDLE=/etc/ssl/certs/ca-certificates.crt
+CMD ["dockerd","--host=unix:///var/run/docker.sock"]

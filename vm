@@ -1,0 +1,25 @@
+#!/bin/sh
+# Create or resume only the private test profile. Do not change the active context.
+set -eu
+umask 077
+cd "$(dirname "$0")"
+project=$(pwd -P)
+source_dir=$(cd ../cuenca && pwd -P)
+profile=cuenca-example
+test ! -L state && test ! -L state/cache || { echo 'Refusing a linked state directory.' >&2; exit 1; }
+export XDG_CACHE_HOME="$project/state/cache"
+test "$(df -k /System/Volumes/Data | awk 'NR==2 {print $4}')" -ge 15728640 ||
+    { echo 'Less than 15 GiB free on the Mac.' >&2; exit 1; }
+
+colima start --profile "$profile" --template=false --activate=false \
+    --ssh-config=false --ssh-agent=false --port-forwarder none \
+    --runtime docker --vm-type vz --arch aarch64 --cpus 12 --memory 20 --disk 80 \
+    --mount-type virtiofs --mount "$project:w" --mount "$source_dir"
+"${PYTHON:-python3}" -B -c 'import local; local.check_vm()'
+# The VM shell expands $file.
+# shellcheck disable=SC2016
+colima ssh --profile "$profile" -- sudo sh -ec '
+    file=/etc/sysctl.d/99-cuenca-example.conf
+    echo kernel.apparmor_restrict_unprivileged_userns=0 > "$file"
+    sysctl -p "$file"
+'

@@ -1,0 +1,9 @@
+{
+  "repository": "https://github.com/leanprover/lean4",
+  "tag": "v4.37.0-rc2",
+  "commit": "97c12b4b3a30da846df0acb6ea9bedffa21428ea",
+  "archives": {
+    "linux": "21f6c1950765a2fcfd34d9925904fe0032f85ca0601df147037b38b3fe0a1ce6",
+    "linux_aarch64": "84b96ca8e0575f60294697b828aec80dd9f65f66e0c6025938d3add7e07b0048"
+  }
+}
